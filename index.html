@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Station – Reparación & Venta | Providencia</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#00e5ff;--n2:#00ff9d;--dk:#080c10;--dk2:#0d1117;--c:#0f1923;--b:rgba(0,229,255,.15);--t:#e8f4f8;--m:#7a9bb0;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--dk);color:var(--t);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,12,16,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--b);}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--n),var(--n2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:#fff;}
+.logo-text span{color:var(--n);}
+.nav-links{display:flex;gap:22px;list-style:none;}
+.nav-links a{color:var(--m);font-size:0.85rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover,.nav-links a.cta{color:var(--dk);}
+.nav-links a.cta{background:linear-gradient(135deg,var(--n),var(--n2));padding:7px 16px;border-radius:8px;font-weight:700;}
+@media(max-width:600px){.nav-links{display:none;}}
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 20px 60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 40%,rgba(0,229,255,.07),transparent 60%);pointer-events:none;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.04) 1px,transparent 1px);background-size:55px 55px;pointer-events:none;}
+.hero-inner{position:relative;z-index:2;max-width:580px;}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.25);border-radius:100px;padding:5px 14px;font-size:0.76rem;font-weight:500;color:var(--n);margin-bottom:24px;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--n2);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.2rem,8vw,3.6rem);line-height:1.1;letter-spacing:-2px;margin-bottom:18px;}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--n),var(--n2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{font-size:.97rem;color:var(--m);line-height:1.7;margin-bottom:28px;max-width:460px;}
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--n),var(--n2));color:var(--dk);font-weight:700;font-size:.9rem;padding:13px 26px;border-radius:10px;box-shadow:0 0 28px rgba(0,229,255,.2);transition:transform .2s;}
+.btn-p:hover{transform:translateY(-2px);}
+.hero-stats{display:flex;gap:28px;margin-top:32px;flex-wrap:wrap;}
+.snum{font-family:'Syne',sans-serif;font-weight:800;font-size:1.7rem;color:#fff;}
+.snum span{color:var(--n);}
+.slbl{font-size:.73rem;color:var(--m);margin-top:2px;}
+/* SECTIONS */
+.sec{padding:70px 20px;max-width:1100px;margin:0 auto;}
+.lbl{font-size:.7rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--n);margin-bottom:10px;}
+.ttl{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.7rem,5vw,2.6rem);letter-spacing:-1.5px;line-height:1.15;margin-bottom:12px;}
+.sub{color:var(--m);font-size:.93rem;line-height:1.7;max-width:480px;margin-bottom:40px;}
+/* ADMIN BAR */
+.abar{margin-bottom:24px;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;}
+.apanel{background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.15);border-radius:12px;padding:12px 18px;display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%;}
+.apanel.on{display:flex;}
+.apanel p{font-size:.8rem;color:var(--m);}
+.apanel strong{color:var(--n);}
+.abtn{background:linear-gradient(135deg,var(--n),var(--n2));color:var(--dk);border:none;padding:8px 18px;border-radius:8px;font-weight:700;font-size:.8rem;cursor:pointer;}
+.aentry{display:flex;justify-content:flex-end;width:100%;}
+.alogin{background:transparent;border:1px solid rgba(0,229,255,.15);color:rgba(0,229,255,.4);padding:6px 14px;border-radius:8px;font-size:.73rem;cursor:pointer;transition:all .2s;}
+.alogin:hover{border-color:rgba(0,229,255,.4);color:rgba(0,229,255,.8);}
+/* SERVICES */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;}
+.scard{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:24px 20px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;}
+.scard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--n),var(--n2));opacity:0;transition:opacity .3s;}
+.scard:hover{border-color:rgba(0,229,255,.35);transform:translateY(-3px);}
+.scard:hover::before{opacity:1;}
+.sico{width:44px;height:44px;border-radius:11px;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:14px;}
+.scard h3{font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;margin-bottom:7px;color:#fff;}
+.scard p{font-size:.81rem;color:var(--m);line-height:1.6;}
+.sprice{margin-top:12px;font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--n);display:inline-block;}
+.sprice.ed{padding:3px 9px;border-radius:6px;border:1px dashed rgba(0,229,255,.4);cursor:text;outline:none;transition:background .2s,box-shadow .2s;}
+.sprice.ed:focus{background:rgba(0,229,255,.1);box-shadow:0 0 0 3px rgba(0,229,255,.15);border-color:var(--n);}
+.ehint{font-size:.68rem;color:rgba(0,229,255,.5);margin-top:4px;display:none;}
+/* MARCAS */
+.mwrap{background:var(--dk2);border-top:1px solid var(--b);border-bottom:1px solid var(--b);padding:50px 20px;}
+.minner{max-width:1100px;margin:0 auto;}
+.mtitle{text-align:center;font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--m);margin-bottom:28px;}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:600px;margin:0 auto;}
+.mchip{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:10px 8px;font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--m);text-align:center;transition:border-color .2s,color .2s;}
+.mchip:hover{border-color:var(--n);color:var(--n);}
+/* TRACKING */
+.tbox{background:var(--c);border:1px solid var(--b);border-radius:22px;padding:32px 20px;}
+.tinput{width:100%;background:rgba(0,229,255,.05);border:1px solid var(--b);border-radius:11px;padding:12px 16px;color:var(--t);font-family:'DM Sans',sans-serif;font-size:.95rem;outline:none;letter-spacing:2px;transition:border-color .2s;}
+.tinput::placeholder{color:var(--m);letter-spacing:0;}
+.tinput:focus{border-color:var(--n);}
+.tsearch{display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap;}
+.tbtn{background:linear-gradient(135deg,var(--n),var(--n2));color:var(--dk);font-weight:700;font-size:.88rem;padding:12px 22px;border-radius:11px;border:none;cursor:pointer;white-space:nowrap;}
+.tres{display:none;}
+.tres.on{display:block;}
+.ohdr{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--b);}
+.oid-lbl{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--m);margin-bottom:4px;}
+.oid-val{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;color:#fff;}
+.odev{font-size:.8rem;color:var(--m);margin-top:3px;}
+.ohdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+.sbadge{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:100px;font-size:.78rem;font-weight:700;}
+.bp{background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);color:var(--n);}
+.bd{background:rgba(0,255,157,.1);border:1px solid rgba(0,255,157,.3);color:var(--n2);}
+.bw{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);color:#fbbf24;}
+.upbtn{background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.2);color:var(--n);padding:6px 13px;border-radius:8px;font-size:.76rem;font-weight:700;cursor:pointer;display:none;}
+.strack{position:relative;}
+.strack::before{content:'';position:absolute;left:19px;top:0;bottom:0;width:2px;background:var(--b);}
+.step{display:flex;gap:16px;position:relative;padding-bottom:24px;}
+.step:last-child{padding-bottom:0;}
+.sdot{width:40px;height:40px;border-radius:50%;border:2px solid var(--b);background:var(--dk2);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;position:relative;z-index:2;}
+.sdot.done{background:rgba(0,255,157,.1);border-color:var(--n2);}
+.sdot.active{background:rgba(0,229,255,.1);border-color:var(--n);animation:sg 2s infinite;}
+@keyframes sg{0%,100%{box-shadow:0 0 12px rgba(0,229,255,.2)}50%{box-shadow:0 0 24px rgba(0,229,255,.5)}}
+.sc{padding-top:7px;flex:1;}
+.st{font-family:'Syne',sans-serif;font-weight:700;font-size:.87rem;color:#fff;margin-bottom:2px;}
+.st.dim{color:var(--m);}
+.sd{font-size:.78rem;color:var(--m);line-height:1.5;}
+.stm{font-size:.71rem;color:var(--n);margin-top:4px;font-weight:500;}
+.tnote{margin-top:20px;padding:11px 15px;background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.1);border-radius:9px;font-size:.78rem;color:var(--m);}
+.tnote a{color:var(--n);}
+.tnf{display:none;text-align:center;padding:14px 0;}
+.tnf.on{display:block;}
+.tnf p{color:var(--m);font-size:.86rem;margin-top:8px;}
+/* WHY */
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:600px){.wgrid{grid-template-columns:1fr;}}
+.wcard{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:24px;display:flex;gap:14px;transition:border-color .3s;}
+.wcard:hover{border-color:rgba(0,229,255,.3);}
+.wnum{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;line-height:1;color:rgba(0,229,255,.1);flex-shrink:0;width:44px;}
+.wcard h3{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:5px;color:#fff;}
+.wcard p{font-size:.8rem;color:var(--m);line-height:1.6;}
+/* REVIEWS */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.rcard{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:22px;}
+.stars{color:#fbbf24;font-size:.86rem;margin-bottom:10px;}
+.rcard p{font-size:.85rem;color:var(--m);line-height:1.7;font-style:italic;margin-bottom:14px;}
+.rev{display:flex;align-items:center;gap:10px;}
+.rav{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--n),var(--n2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.78rem;color:var(--dk);}
+.rnm{font-weight:600;font-size:.81rem;color:#fff;}
+.rsub{font-size:.71rem;color:var(--m);}
+/* CONTACT */
+.cwrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+@media(max-width:650px){.cwrap{grid-template-columns:1fr;}}
+.cinfo h2{font-family:'Syne',sans-serif;font-weight:800;font-size:1.8rem;letter-spacing:-1px;margin-bottom:12px;}
+.cinfo p{color:var(--m);font-size:.91rem;line-height:1.7;margin-bottom:24px;}
+.citems{display:flex;flex-direction:column;gap:12px;}
+.citem{display:flex;align-items:center;gap:12px;background:var(--c);border:1px solid var(--b);border-radius:11px;padding:14px 16px;transition:border-color .2s,transform .2s;}
+.citem:hover{border-color:var(--n);transform:translateX(4px);}
+.cion{width:36px;height:36px;border-radius:9px;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.15);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.clbl{font-size:.68rem;color:var(--m);}
+.cval{font-size:.88rem;font-weight:500;}
+.mapbox{background:var(--c);border:1px solid var(--b);border-radius:16px;height:280px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.mapbox::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,229,255,.04),rgba(0,255,157,.04));}
+.mpin{position:relative;z-index:2;text-align:center;}
+.mpin-ico{font-size:2.5rem;display:block;margin-bottom:8px;}
+.mpin-t{font-family:'Syne',sans-serif;font-weight:700;font-size:.83rem;color:var(--n);}
+.mpin-a{font-size:.76rem;color:var(--m);margin-top:3px;}
+/* STOCK OVERLAY */
+.sov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:998;align-items:flex-start;justify-content:center;padding:66px 16px 36px;overflow-y:auto;}
+.sov.on{display:flex;}
+.smod{background:var(--dk2);border:1px solid var(--b);border-radius:22px;padding:28px 20px;width:100%;max-width:880px;}
+.smhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+.smhdr h2{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:#fff;}
+.smact{display:flex;gap:8px;align-items:center;}
+.xcls{background:rgba(255,255,255,.06);border:1px solid var(--b);color:var(--m);width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.xcls:hover{color:#fff;}
+.addbtn{background:linear-gradient(135deg,var(--n),var(--n2));color:var(--dk);border:none;padding:8px 16px;border-radius:9px;font-weight:700;font-size:.8rem;cursor:pointer;display:none;white-space:nowrap;}
+.addbtn.on{display:inline-flex;align-items:center;gap:5px;}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px;}
+.kitem{background:var(--c);border:1px solid var(--b);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s;position:relative;}
+.kitem:hover{transform:translateY(-3px);border-color:rgba(0,229,255,.3);}
+.kph{width:100%;height:140px;background:linear-gradient(135deg,#0d1a28,#111e2e);display:flex;align-items:center;justify-content:center;font-size:2.5rem;}
+.kinf{padding:12px;}
+.knm{font-family:'Syne',sans-serif;font-weight:700;font-size:.84rem;color:#fff;margin-bottom:3px;}
+.ksp{font-size:.71rem;color:var(--m);margin-bottom:7px;line-height:1.4;}
+.kpr{font-family:'Syne',sans-serif;font-weight:800;font-size:.94rem;color:var(--n);}
+.kbadge{display:inline-block;font-size:.61rem;font-weight:700;padding:2px 7px;border-radius:4px;margin-top:5px;}
+.bn{background:rgba(0,255,157,.1);color:var(--n2);border:1px solid rgba(0,255,157,.25);}
+.bu{background:rgba(251,191,36,.1);color:#fbbf24;border:1px solid rgba(251,191,36,.25);}
+.kabts{display:none;position:absolute;top:7px;right:7px;gap:4px;}
+.kabts.on{display:flex;}
+.kab{width:28px;height:28px;border-radius:7px;border:none;cursor:pointer;font-size:.8rem;display:flex;align-items:center;justify-content:center;}
+.kab-e{background:rgba(0,229,255,.15);}
+.kab-d{background:rgba(255,77,77,.15);}
+/* OVERLAYS */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;align-items:center;justify-content:center;padding:20px;}
+.ov.on{display:flex;}
+.om{background:var(--dk2);border:1px solid var(--b);border-radius:18px;padding:32px;width:100%;max-width:390px;}
+.om h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;margin-bottom:7px;color:#fff;}
+.om p{font-size:.81rem;color:var(--m);margin-bottom:18px;}
+.om input,.om select{width:100%;background:rgba(0,229,255,.05);border:1px solid var(--b);border-radius:9px;padding:11px 14px;color:var(--t);font-size:.88rem;outline:none;margin-bottom:10px;font-family:'DM Sans',sans-serif;}
+.om input:focus,.om select:focus{border-color:var(--n);}
+.om select option{background:var(--dk2);}
+.oerr{font-size:.75rem;color:#ff4d4d;margin-top:-5px;margin-bottom:9px;display:none;}
+.ombtns{display:flex;gap:9px;}
+.ombtns button{flex:1;padding:10px;border-radius:8px;font-weight:700;font-size:.83rem;cursor:pointer;border:none;}
+.bok{background:linear-gradient(135deg,var(--n),var(--n2));color:var(--dk);}
+.bcanc{background:rgba(255,255,255,.05);color:var(--m);border:1px solid var(--b)!important;}
+.bdel{background:rgba(255,77,77,.12);color:#ff4d4d;border:1px solid rgba(255,77,77,.3)!important;}
+/* FOOTER */
+footer{background:var(--dk2);border-top:1px solid var(--b);padding:32px 20px;text-align:center;}
+.ftl{font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:#fff;margin-bottom:6px;}
+.ftl span{color:var(--n);}
+footer p{font-size:.76rem;color:var(--m);}
+/* WA FLOAT */
+.waf{position:fixed;bottom:24px;right:24px;z-index:800;width:52px;height:52px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 4px 18px rgba(37,211,102,.4);transition:transform .2s;}
+.waf:hover{transform:scale(1.1);}
+/* FADE */
+.fu{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s;}
+.fu.vi{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<a class="waf" href="https://wa.me/56940248786">📱</a>
+
+<!-- ADMIN LOGIN -->
+<div class="ov" id="ovAdmin">
+  <div class="om">
+    <h3>🔐 Acceso Administrador</h3>
+    <p>Ingresa la contraseña para editar.</p>
+    <div style="position:relative;">
+      <input type="password" id="apass" placeholder="Contraseña" onkeydown="if(event.key==='Enter')doLogin()" style="padding-right:42px;">
+      <button onclick="togglePw()" id="pwBtn" style="position:absolute;right:11px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;color:var(--m);">👁</button>
+    </div>
+    <div class="oerr" id="aerr">Contraseña incorrecta.</div>
+    <div class="ombtns">
+      <button class="bcanc" onclick="closeOv('ovAdmin')">Cancelar</button>
+      <button class="bok" onclick="doLogin()">Ingresar</button>
+    </div>
+  </div>
+</div>
+
+<!-- STOCK FORM -->
+<div class="ov" id="ovSF">
+  <div class="om" style="max-width:420px;">
+    <h3 id="sfTtl">➕ Agregar equipo</h3>
+    <p id="sfSub">Completa los datos.</p>
+    <input type="text" id="sfNom" placeholder="Nombre (ej: iPhone 15 Pro)">
+    <input type="text" id="sfSpc" placeholder="Especificación (ej: 256GB · Negro)">
+    <input type="text" id="sfPrc" placeholder="Precio (ej: $599.990)">
+    <select id="sfTp"><option value="new">Nuevo</option><option value="used">Reacondicionado</option></select>
+    <input type="text" id="sfEm" placeholder="Emoji (ej: 📱)">
+    <div class="ombtns">
+      <button class="bcanc" onclick="closeOv('ovSF')">Cancelar</button>
+      <button class="bok" onclick="saveStock()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM -->
+<div class="ov" id="ovDel">
+  <div class="om" style="max-width:360px;">
+    <h3>🗑️ Eliminar equipo</h3>
+    <p>¿Eliminar <strong id="delNm"></strong>? Esta acción no se puede deshacer.</p>
+    <div class="ombtns">
+      <button class="bcanc" onclick="closeOv('ovDel')">Cancelar</button>
+      <button class="bdel" onclick="doDelete()">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- UPDATE STATUS -->
+<div class="ov" id="ovUS">
+  <div class="om">
+    <h3>🔄 Actualizar Estado</h3>
+    <p id="usSub">—</p>
+    <select id="usStep"></select>
+    <input type="text" id="usTime" placeholder="Hora (ej: 11 May · 15:00)">
+    <input type="tel" id="usPhone" placeholder="Teléfono cliente (ej: 56912345678)">
+    <div class="ombtns">
+      <button class="bcanc" onclick="closeOv('ovUS')">Cancelar</button>
+      <button class="bok" onclick="applyUpdate()">Actualizar</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo"><div class="logo-icon">⚡</div><div class="logo-text">Smart<span>Station</span></div></div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#seguimiento">Seguimiento</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto" class="cta">Contactar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="badge"><span class="dot"></span>Abiertos ahora · Providencia, Santiago</div>
+    <h1>Tu celular<br><em>vuelve a la vida</em><br>hoy mismo.</h1>
+    <p>Especialistas en reparación y venta de teléfonos móviles. Rápido, garantizado y al mejor precio.</p>
+    <div><a class="btn-p" href="https://wa.me/56940248786">📲 Pide tu diagnóstico</a></div>
+    <div class="hero-stats">
+      <div><div class="snum">+500<span>.</span></div><div class="slbl">Equipos reparados</div></div>
+      <div><div class="snum">5<span>★</span></div><div class="slbl">Google</div></div>
+      <div><div class="snum">24<span>h</span></div><div class="slbl">Tiempo promedio</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="sec" id="servicios">
+  <div class="lbl fu">Servicios</div>
+  <h2 class="ttl fu">Todo lo que tu celular<br>necesita en un lugar.</h2>
+  <p class="sub fu">Reparamos todas las marcas con repuestos originales y garantía.</p>
+  <div class="abar fu">
+    <div class="apanel" id="apanel">
+      <p>✅ <strong>Modo administrador activo</strong> — Edita precios, stock y órdenes.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="aordBtn" style="display:none;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);color:var(--n);padding:8px 16px;border-radius:8px;font-weight:700;font-size:.8rem;cursor:pointer;" onclick="document.getElementById('seguimiento').scrollIntoView({behavior:'smooth'})">📋 Actualizar Órdenes</button>
+        <button class="abtn" id="aToggle" onclick="doLogout()">Salir de Admin</button>
+      </div>
+    </div>
+    <div class="aentry" id="aentry"><button class="alogin" onclick="openOv('ovAdmin')">⚙ Admin</button></div>
+  </div>
+  <div class="sgrid">
+    <div class="scard fu"><div class="sico">📱</div><h3>Cambio de Pantalla</h3><p>Reemplazamos tu pantalla con repuestos OLED y LCD de alta calidad.</p><div class="sprice" id="pp">Desde $29.990</div><div class="ehint" id="hp">✏️ Clic para editar</div></div>
+    <div class="scard fu"><div class="sico">🔋</div><h3>Cambio de Batería</h3><p>Recupera la autonomía con baterías certificadas y garantizadas.</p><div class="sprice" id="pb">Desde $19.990</div><div class="ehint" id="hb">✏️ Clic para editar</div></div>
+    <div class="scard fu"><div class="sico">🔌</div><h3>Conector de Carga</h3><p>Reparamos o cambiamos tu puerto USB-C, Lightning o MicroUSB.</p><div class="sprice" id="pc">Desde $14.990</div><div class="ehint" id="hc">✏️ Clic para editar</div></div>
+    <div class="scard fu"><div class="sico">🧩</div><h3>Reparación de Placa</h3><p>Microsoldadura de componentes. Recuperamos equipos dañados por agua o golpe.</p><div class="sprice">Cotizar</div></div>
+    <div class="scard fu"><div class="sico">📷</div><h3>Cámara y Sensores</h3><p>Reparamos cámaras, Face ID y sensores de proximidad.</p><div class="sprice" id="pca">Desde $24.990</div><div class="ehint" id="hca">✏️ Clic para editar</div></div>
+    <div class="scard fu"><div class="sico">💾</div><h3>Recuperación de Datos</h3><p>Salvamos fotos, contactos y archivos de equipos dañados.</p><a class="sprice" href="https://wa.me/56940248786" style="color:var(--n);">📲 Cotizar por WhatsApp</a></div>
+    <div class="scard fu" style="cursor:pointer;" onclick="openStock()"><div class="sico">🛒</div><h3>Venta de Celulares</h3><p>Equipos nuevos y reacondicionados con garantía. Toca para ver stock.</p><div class="sprice" style="color:var(--n2);">Ver stock →</div></div>
+    <div class="scard fu"><div class="sico">🔍</div><h3>Diagnóstico Gratuito</h3><p>Revisamos tu equipo sin costo y te damos presupuesto claro.</p><div class="sprice" style="color:var(--n2);">¡Gratis!</div></div>
+    <div class="scard fu" style="cursor:pointer;border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;" onclick="location.href='https://wa.me/56940248786'">
+      <div style="font-size:1.8rem;margin-bottom:8px;">➕</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--m);text-align:center;line-height:1.5;">¿No encuentras<br>tu servicio?<br><span style="color:var(--n);font-size:.78rem;">Escríbenos →</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARCAS -->
+<div class="mwrap">
+  <div class="minner">
+    <p class="mtitle">Reparamos todas las marcas</p>
+    <div class="mgrid">
+      <div class="mchip">Apple iPhone</div><div class="mchip">Samsung</div><div class="mchip">Xiaomi</div>
+      <div class="mchip">Motorola</div><div class="mchip">Huawei</div><div class="mchip">LG</div>
+      <div class="mchip">Sony Xperia</div><div class="mchip">OPPO</div><div class="mchip">Realme</div>
+      <div class="mchip">Nokia</div><div class="mchip">OnePlus</div><div class="mchip">y más…</div>
+    </div>
+  </div>
+</div>
+
+<!-- SEGUIMIENTO -->
+<section class="sec" id="seguimiento">
+  <div class="lbl fu">Seguimiento</div>
+  <h2 class="ttl fu">Rastrea tu orden<br><em style="font-style:normal;background:linear-gradient(90deg,var(--n),var(--n2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">en tiempo real.</em></h2>
+  <p class="sub fu">Ingresa tu número de orden. <span style="color:rgba(122,155,176,.6);font-size:.78rem;">Demo: SS-001 · SS-002 · SS-003</span></p>
+  <div class="tbox fu">
+    <div class="tsearch">
+      <input class="tinput" id="tval" type="text" placeholder="Ej: SS-001" maxlength="20" onkeydown="if(event.key==='Enter')doSearch()">
+      <button class="tbtn" onclick="doSearch()">🔍 Buscar</button>
+    </div>
+    <div class="tres" id="tres">
+      <div class="ohdr">
+        <div><div class="oid-lbl">Orden de trabajo</div><div class="oid-val" id="oid">—</div><div class="odev" id="odev">—</div></div>
+        <div class="ohdr-r"><div id="obadge"></div><button class="upbtn" id="upbtn" onclick="openUpdate()">✏️ Actualizar estado</button></div>
+      </div>
+      <div class="strack" id="strack"></div>
+      <div class="tnote">ℹ️ ¿Dudas? Escríbenos por <a href="https://wa.me/56940248786">WhatsApp</a> con tu número de orden.</div>
+    </div>
+    <div class="tnf" id="tnf"><div style="font-size:2rem;">🔎</div><p><strong style="color:#fff;">Orden no encontrada</strong><br>Verifica el número o contáctanos.</p></div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="sec" id="nosotros" style="padding-top:0;">
+  <div class="lbl fu">¿Por qué elegirnos?</div>
+  <h2 class="ttl fu">Tu aliado tecnológico<br>de confianza.</h2>
+  <p class="sub fu">Más de 5 años reparando en Providencia con garantía real.</p>
+  <div class="wgrid">
+    <div class="wcard fu"><div class="wnum">01</div><div><h3>Garantía escrita</h3><p>Si algo falla, lo resolvemos sin costo adicional.</p></div></div>
+    <div class="wcard fu"><div class="wnum">02</div><div><h3>Repuestos originales</h3><p>Solo repuestos certificados para el mejor rendimiento.</p></div></div>
+    <div class="wcard fu"><div class="wnum">03</div><div><h3>Entrega el mismo día</h3><p>La mayoría de reparaciones se hacen en el día.</p></div></div>
+    <div class="wcard fu"><div class="wnum">04</div><div><h3>Precios transparentes</h3><p>Presupuesto antes de comenzar. Sin cobros escondidos.</p></div></div>
+    <div class="wcard fu"><div class="wnum">05</div><div><h3>5 estrellas Google</h3><p>+81 reseñas verificadas nos respaldan.</p></div></div>
+    <div class="wcard fu"><div class="wnum">06</div><div><h3>Técnicos certificados</h3><p>Formación especializada en electrónica y telefonía.</p></div></div>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<section class="sec" id="opiniones" style="padding-top:0;">
+  <div class="lbl fu">Opiniones</div>
+  <h2 class="ttl fu">Lo que dicen<br>nuestros clientes.</h2>
+  <p class="sub fu">+81 reseñas en Google con calificación perfecta de 5 estrellas.</p>
+  <div class="rgrid">
+    <div class="rcard fu"><div class="stars">★★★★★</div><p>"Llevé mi iPhone con la pantalla rota, lo tuvieron listo en 2 horas. Excelente trabajo."</p><div class="rev"><div class="rav">CM</div><div><div class="rnm">Claudia M.</div><div class="rsub">Google · hace 2 semanas</div></div></div></div>
+    <div class="rcard fu"><div class="stars">★★★★★</div><p>"Se me cayó al agua y lo recuperaron completamente. Increíble servicio."</p><div class="rev"><div class="rav">JP</div><div><div class="rnm">Javier P.</div><div class="rsub">Google · hace 1 mes</div></div></div></div>
+    <div class="rcard fu"><div class="stars">★★★★★</div><p>"Súper profesionales, me avisaron por WhatsApp cuando estuvo listo."</p><div class="rev"><div class="rav">AV</div><div><div class="rnm">Andrea V.</div><div class="rsub">Google · hace 3 semanas</div></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="sec" id="contacto">
+  <div class="cwrap">
+    <div class="cinfo fu">
+      <div class="lbl">Contáctanos</div>
+      <h2>Estamos listos<br>para ayudarte.</h2>
+      <p>Visítanos en Providencia o escríbenos por WhatsApp. Respondemos de inmediato.</p>
+      <div class="citems">
+        <a class="citem" href="https://wa.me/56940248786"><div class="cion">📲</div><div><div class="clbl">WhatsApp / Teléfono</div><div class="cval">+56 9 4024 8786</div></div></a>
+        <a class="citem" href="https://maps.google.com/?q=Providencia+2562+local+35"><div class="cion">📍</div><div><div class="clbl">Dirección</div><div class="cval">Providencia 2562, Local 35</div></div></a>
+        <a class="citem" href="http://www.tecnicoiphone.cl"><div class="cion">🌐</div><div><div class="clbl">Sitio web</div><div class="cval">www.tecnicoiphone.cl</div></div></a>
+        <div class="citem"><div class="cion">🕐</div><div><div class="clbl">Horario</div><div class="cval">Lun–Sáb: 10:00 – 20:00</div></div></div>
+      </div>
+    </div>
+    <div class="mapbox fu">
+      <div class="mpin">
+        <span class="mpin-ico">📍</span>
+        <div class="mpin-t">Smart Station</div>
+        <div class="mpin-a">Providencia 2562, Local 35<br>Providencia, Santiago</div><br>
+        <a href="https://maps.google.com/?q=Providencia+2562+local+35" class="btn-p" style="font-size:.78rem;padding:9px 16px;margin-top:10px;display:inline-flex;">Abrir en Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ftl">Smart<span>Station</span></div>
+  <p style="margin-bottom:4px;">Tu Aliado Tecnológico · Providencia 2562, Local 35 · Santiago, Chile</p>
+  <p>© 2026 Smart Station. Todos los derechos reservados.</p>
+</footer>
+
+<!-- STOCK MODAL -->
+<div class="sov" id="sovStock">
+  <div class="smod">
+    <div class="smhdr">
+      <h2>📱 Celulares en Venta</h2>
+      <div class="smact">
+        <button class="addbtn" id="addBtn" onclick="openAddStock()">➕ Agregar</button>
+        <button class="xcls" onclick="closeStock()">✕</button>
+      </div>
+    </div>
+    <div class="kgrid" id="kgrid"></div>
+  </div>
+</div>
+
+<script>
+// Scroll reveal
+const obs=new IntersectionObserver(es=>{es.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vi'),i*60);});},{threshold:0.08});
+document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+
+// Overlay helpers
+function openOv(id){document.getElementById(id).classList.add('on');}
+function closeOv(id){document.getElementById(id).classList.remove('on');}
+document.querySelectorAll('.ov').forEach(el=>el.addEventListener('click',function(e){if(e.target===this)closeOv(this.id);}));
+
+// Admin
+const PWD='smart2024';
+let isAdmin=false;
+const EDS=[{p:'pp',h:'hp'},{p:'pb',h:'hb'},{p:'pc',h:'hc'},{p:'pca',h:'hca'}];
+
+function togglePw(){
+  const i=document.getElementById('apass'),b=document.getElementById('pwBtn');
+  i.type=i.type==='password'?'text':'password';
+  b.textContent=i.type==='password'?'👁':'🙈';
+}
+
+function doLogin(){
+  const v=document.getElementById('apass').value;
+  if(v===PWD){
+    closeOv('ovAdmin');
+    document.getElementById('apass').value='';
+    document.getElementById('apass').type='password';
+    document.getElementById('pwBtn').textContent='👁';
+    document.getElementById('aerr').style.display='none';
+    enableAdmin();
+  } else {
+    document.getElementById('aerr').style.display='block';
+    document.getElementById('apass').value='';
+    document.getElementById('apass').focus();
+  }
+}
+
+function enableAdmin(){
+  isAdmin=true;
+  document.getElementById('apanel').classList.add('on');
+  document.getElementById('aentry').style.display='none';
+  document.getElementById('aordBtn').style.display='inline-block';
+  EDS.forEach(({p,h})=>{
+    const el=document.getElementById(p);
+    el.classList.add('ed'); el.contentEditable='true';
+    document.getElementById(h).style.display='block';
+    el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();el.blur();}};
+  });
+  document.getElementById('addBtn').classList.add('on');
+  renderStock();
+  syncUpBtn();
+}
+
+function doLogout(){
+  isAdmin=false;
+  document.getElementById('apanel').classList.remove('on');
+  document.getElementById('aentry').style.display='flex';
+  document.getElementById('aordBtn').style.display='none';
+  EDS.forEach(({p,h})=>{
+    const el=document.getElementById(p);
+    el.classList.remove('ed'); el.contentEditable='false';
+    document.getElementById(h).style.display='none';
+  });
+  document.getElementById('addBtn').classList.remove('on');
+  renderStock();
+  syncUpBtn();
+}
+
+function syncUpBtn(){
+  document.getElementById('upbtn').style.display=(isAdmin&&curKey)?'inline-flex':'none';
+}
+
+// Stock
+let items=[
+  {id:1,n:'iPhone 15 Pro',s:'256GB · Negro Titanio',p:'$999.990',t:'new',e:'📱'},
+  {id:2,n:'iPhone 14',s:'128GB · Azul',p:'$699.990',t:'new',e:'📱'},
+  {id:3,n:'iPhone 13',s:'128GB · Verde',p:'$549.990',t:'used',e:'📱'},
+  {id:4,n:'iPhone 12',s:'64GB · Negro',p:'$399.990',t:'used',e:'📱'},
+  {id:5,n:'Samsung S24',s:'256GB · Phantom Black',p:'$799.990',t:'new',e:'📱'},
+  {id:6,n:'Samsung A55',s:'128GB · Azul Marino',p:'$449.990',t:'new',e:'📱'},
+  {id:7,n:'Samsung A54',s:'128GB · Blanco',p:'$349.990',t:'used',e:'📱'},
+  {id:8,n:'Xiaomi 14',s:'256GB · Negro',p:'$599.990',t:'new',e:'📱'},
+  {id:9,n:'Redmi Note 13',s:'256GB · Verde',p:'$299.990',t:'new',e:'📱'},
+  {id:10,n:'Motorola Edge 40',s:'256GB · Eclipse Black',p:'$399.990',t:'new',e:'📱'},
+  {id:11,n:'Motorola G84',s:'256GB · Midnight Blue',p:'$249.990',t:'used',e:'📱'},
+  {id:12,n:'Samsung A34',s:'128GB · Plata',p:'$279.990',t:'used',e:'📱'},
+];
+let nid=13,edId=null,delId=null;
+
+function renderStock(){
+  document.getElementById('kgrid').innerHTML=items.map(c=>`
+    <div class="kitem">
+      <div class="kabts ${isAdmin?'on':''}">
+        <button class="kab kab-e" onclick="openEditStock(${c.id})">✏️</button>
+        <button class="kab kab-d" onclick="openDelStock(${c.id})">🗑️</button>
+      </div>
+      <div class="kph">${c.e}</div>
+      <div class="kinf">
+        <div class="knm">${c.n}</div>
+        <div class="ksp">${c.s}</div>
+        <div class="kpr">${c.p}</div>
+        <span class="kbadge ${c.t==='new'?'bn':'bu'}">${c.t==='new'?'Nuevo':'Reacondicionado'}</span>
+      </div>
+    </div>`).join('');
+}
+
+function openStock(){renderStock();document.getElementById('sovStock').classList.add('on');document.body.style.overflow='hidden';}
+function closeStock(){document.getElementById('sovStock').classList.remove('on');document.body.style.overflow='';}
+document.getElementById('sovStock').addEventListener('click',function(e){if(e.target===this)closeStock();});
+
+function openAddStock(){
+  edId=null;
+  document.getElementById('sfTtl').textContent='➕ Agregar equipo';
+  document.getElementById('sfSub').textContent='Completa los datos.';
+  ['sfNom','sfSpc','sfPrc'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('sfTp').value='new';
+  document.getElementById('sfEm').value='📱';
+  openOv('ovSF');
+}
+function openEditStock(id){
+  const c=items.find(x=>x.id===id); if(!c)return;
+  edId=id;
+  document.getElementById('sfTtl').textContent='✏️ Editar equipo';
+  document.getElementById('sfSub').textContent='Modifica los datos.';
+  document.getElementById('sfNom').value=c.n;
+  document.getElementById('sfSpc').value=c.s;
+  document.getElementById('sfPrc').value=c.p;
+  document.getElementById('sfTp').value=c.t;
+  document.getElementById('sfEm').value=c.e;
+  openOv('ovSF');
+}
+function saveStock(){
+  const n=document.getElementById('sfNom').value.trim();
+  const p=document.getElementById('sfPrc').value.trim();
+  if(!n||!p)return;
+  const obj={n,s:document.getElementById('sfSpc').value.trim(),p,t:document.getElementById('sfTp').value,e:document.getElementById('sfEm').value.trim()||'📱'};
+  if(edId){Object.assign(items.find(x=>x.id===edId),obj);}
+  else{items.push({id:nid++,...obj});}
+  closeOv('ovSF');renderStock();
+}
+function openDelStock(id){
+  const c=items.find(x=>x.id===id); if(!c)return;
+  delId=id; document.getElementById('delNm').textContent=c.n;
+  openOv('ovDel');
+}
+function doDelete(){items=items.filter(x=>x.id!==delId);closeOv('ovDel');renderStock();}
+
+// Tracking
+const orders={
+  'SS-001':{dev:'iPhone 13 Pro — Negro Grafito',st:'progress',stl:'En reparación',
+    steps:[
+      {ic:'✅',s:'done',  t:'Recepción del equipo',   d:'Equipo registrado en nuestro sistema.',        tm:'10 May · 10:15'},
+      {ic:'✅',s:'done',  t:'Diagnóstico completado', d:'Pantalla OLED dañada. Presupuesto aprobado.',  tm:'10 May · 11:30'},
+      {ic:'⚙️',s:'active',t:'En reparación',           d:'Técnico realizando el cambio de pantalla.',   tm:'En curso…'},
+      {ic:'⬜',s:'',      t:'Control de calidad',      d:'Verificación completa del equipo.',           tm:'Pendiente'},
+      {ic:'⬜',s:'',      t:'Listo para retiro',       d:'Te notificaremos por WhatsApp.',              tm:'Pendiente'},
+    ]},
+  'SS-002':{dev:'Samsung Galaxy S22 — Blanco',st:'done',stl:'Listo para retiro',
+    steps:[
+      {ic:'✅',s:'done',t:'Recepción del equipo',   d:'Equipo recibido y registrado.',                  tm:'8 May · 09:00'},
+      {ic:'✅',s:'done',t:'Diagnóstico completado', d:'Batería al 68% de degradación. Cambio aprobado.',tm:'8 May · 10:15'},
+      {ic:'✅',s:'done',t:'Reparación completada',  d:'Batería original Samsung instalada.',            tm:'8 May · 14:00'},
+      {ic:'✅',s:'done',t:'Control de calidad',     d:'Autonomía y carga verificadas al 100%.',         tm:'8 May · 14:45'},
+      {ic:'✅',s:'done',t:'Listo para retiro',      d:'Pasa a buscarlo en horario de atención.',       tm:'8 May · 15:00'},
+    ]},
+  'SS-003':{dev:'Xiaomi Redmi Note 12 — Azul',st:'waiting',stl:'Esperando repuesto',
+    steps:[
+      {ic:'✅',s:'done',  t:'Recepción del equipo',   d:'Equipo registrado.',                           tm:'9 May · 16:00'},
+      {ic:'✅',s:'done',  t:'Diagnóstico completado', d:'Conector dañado. Repuesto solicitado.',        tm:'9 May · 17:00'},
+      {ic:'⏳',s:'active',t:'Esperando repuesto',     d:'Llegada estimada: mañana ~10:00 hrs.',         tm:'Mañana'},
+      {ic:'⬜',s:'',      t:'Reparación',             d:'~1 hora una vez llegue el repuesto.',          tm:'Pendiente'},
+      {ic:'⬜',s:'',      t:'Listo para retiro',      d:'Te avisaremos por WhatsApp.',                  tm:'Pendiente'},
+    ]}
+};
+
+let curKey=null;
+
+function doSearch(){
+  const v=document.getElementById('tval').value.trim().toUpperCase();
+  document.getElementById('tres').classList.remove('on');
+  document.getElementById('tnf').classList.remove('on');
+  curKey=null; syncUpBtn();
+  if(!v)return;
+  const o=orders[v];
+  if(!o){document.getElementById('tnf').classList.add('on');return;}
+  curKey=v;
+  renderOrder(v,o);
+  document.getElementById('tres').classList.add('on');
+  syncUpBtn();
+}
+
+function renderOrder(k,o){
+  document.getElementById('oid').textContent=k;
+  document.getElementById('odev').textContent=o.dev;
+  const cls=o.st==='done'?'bd':o.st==='waiting'?'bw':'bp';
+  document.getElementById('obadge').innerHTML=`<span class="sbadge ${cls}"><span style="width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;"></span>${o.stl}</span>`;
+  document.getElementById('strack').innerHTML=o.steps.map(s=>`
+    <div class="step">
+      <div class="sdot ${s.s}">${s.ic}</div>
+      <div class="sc">
+        <div class="st ${s.s===''?'dim':''}">${s.t}</div>
+        <div class="sd">${s.d}</div>
+        <div class="stm">${s.tm}</div>
+      </div>
+    </div>`).join('');
+}
+
+function openUpdate(){
+  if(!curKey)return;
+  const o=orders[curKey];
+  document.getElementById('usSub').textContent=curKey+' — '+o.dev;
+  const sel=document.getElementById('usStep');
+  sel.innerHTML=o.steps.map((s,i)=>`<option value="${i}">${i+1}. ${s.t}</option>`).join('');
+  const ai=o.steps.findIndex(s=>s.s==='active');
+  sel.value=ai>=0?ai:0;
+  document.getElementById('usTime').value='';
+  openOv('ovUS');
+}
+
+function applyUpdate(){
+  if(!curKey)return;
+  const o=orders[curKey];
+  const idx=parseInt(document.getElementById('usStep').value);
+  const tm=document.getElementById('usTime').value.trim();
+  const icons=['📥','🔍','⚙️','✔️','📦'];
+  const labels=['Recibido','En diagnóstico','En reparación','Control de calidad','Listo para retiro'];
+  o.steps.forEach((s,i)=>{
+    if(i<idx){s.s='done';s.ic='✅';}
+    else if(i===idx){s.s='active';s.ic=icons[i]||'⚙️';if(tm)s.tm=tm;}
+    else{s.s='';s.ic='⬜';}
+  });
+  if(idx===o.steps.length-1){
+    o.steps.forEach(s=>{s.s='done';s.ic='✅';});
+    o.st='done';o.stl='Listo para retiro';
+  } else {
+    o.st='progress';o.stl=labels[idx]||'En proceso';
+  }
+  closeOv('ovUS');
+  renderOrder(curKey,o);
+  syncUpBtn();
+}
+</script>
+</body>
+</html>
